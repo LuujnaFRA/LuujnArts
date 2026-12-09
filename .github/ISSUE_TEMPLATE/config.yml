@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Découvrir LuujnArts, acheter ou obtenir du support
+    url: https://discord.com/invite/irys-tech
+    about: Le Discord officiel est le point d'entrée unique pour la présentation, l'achat, la licence et le support.
+  - name: Signaler une faille de sécurité
+    url: https://github.com/LuujnaFRA/LuujnArts/security/advisories/new
+    about: Signalement privé. Ne publiez jamais une faille dans une issue.

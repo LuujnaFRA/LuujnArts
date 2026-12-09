@@ -1,0 +1,25 @@
+name: Erreur dans la documentation
+description: Signaler une information inexacte ou un lien cassé dans ce dépôt
+title: "[Docs] "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour une question sur le logiciel, l'achat ou votre licence, utilisez le
+        [Discord officiel](https://discord.com/invite/irys-tech). Ne partagez jamais votre clé.
+  - type: input
+    id: page
+    attributes:
+      label: Page concernée
+      placeholder: docs/faq.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Le problème
+      description: Ce qui est inexact ou cassé, et la correction proposée si vous la connaissez.
+    validations:
+      required: true
