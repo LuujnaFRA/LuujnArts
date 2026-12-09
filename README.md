@@ -71,7 +71,7 @@ exactement l'état d'avant.
 
 ## Pour qui
 
-| | |
+| Profil | Ce que LuujnArts apporte |
 |---|---|
 | 🎯 **Joueurs compétitifs** | FPS, battle royale, jeux de combat, MOBA : là où chaque milliseconde irrégulière se ressent. |
 | 🖱️ **Joueurs exigeants sur l'input** | Ceux qui veulent qu'une même action produise toujours la même réponse. |
@@ -178,7 +178,7 @@ connexion au serveur. Voir [docs/experience-utilisateur.md](docs/experience-util
 
 ## Configuration requise
 
-| | |
+| Élément | Exigence |
 |---|---|
 | **Système** | Windows 10 ou Windows 11, 64 bits |
 | **Droits** | Administrateur (nécessaires pour agir sur le réseau et le système) |

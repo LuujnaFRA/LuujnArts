@@ -7,7 +7,7 @@ sans effet superflu, pour que l'attention reste sur ce qui compte. L'interface e
 
 ## Identité visuelle
 
-| | |
+| Élément | Valeur |
 |---|---|
 | Fond | Noir profond `#050607`, cartes `#101216` |
 | Texte | Blanc cassé `#f3f5f8`, secondaire `#9aa3b2` |

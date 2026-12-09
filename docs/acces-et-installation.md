@@ -21,7 +21,7 @@ LuujnArts s'obtient **uniquement** par son Discord officiel.
 
 ## Configuration requise
 
-| | |
+| Élément | Exigence |
 |---|---|
 | Système | Windows 10 ou Windows 11, 64 bits |
 | Droits | Compte administrateur |
