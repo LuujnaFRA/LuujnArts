@@ -6,6 +6,23 @@ résumées dans [docs/evolutions.md](docs/evolutions.md) et annoncées sur le
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [2.0.0] - 2026-12-11
+
+### Ajouté
+
+- README entièrement reconstruit : chiffres clés, sommaire, piliers, pipeline, BUFFER, moteur
+  live, panel, compatibilité, parcours d'achat, licence, vie privée, FAQ et index.
+- Nouvelles pages : présentation, BUFFER, moteur live, diagnostic, compatibilité, guide de
+  session et glossaire.
+- Schémas de la pipeline, du cycle BUFFER, de la boucle fermée et du parcours client.
+- Fichier SUPPORT.md.
+
+### Modifié
+
+- Fonctionnalités, fonctionnement, accès et installation, licence, sécurité, FAQ, support et
+  évolutions réécrits et enrichis.
+- « Expérience utilisateur » devient « Le panel ».
+
 ## [1.0.0] - 2026-12-09
 
 ### Ajouté

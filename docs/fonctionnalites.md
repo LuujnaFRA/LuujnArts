@@ -2,83 +2,119 @@
 
 [← Documentation](README.md)
 
-- [Optimisation BUFFER](#optimisation-buffer)
+- [Ce sur quoi LuujnArts agit](#ce-sur-quoi-luujnarts-agit)
+- [Les sept piliers](#les-sept-piliers)
 - [Profils Ethernet et Wi-Fi](#profils-ethernet-et-wi-fi)
 - [Compatibilité jeux](#compatibilité-jeux)
-- [Diagnostic](#diagnostic)
-- [Licence et session](#licence-et-session)
-- [Paramètres](#paramètres)
+- [Les espaces du panel](#les-espaces-du-panel)
 
-## Optimisation BUFFER
+## Ce sur quoi LuujnArts agit
 
-L'espace **Optimisation** est le cœur de LuujnArts. Le moteur BUFFER y présente un pipeline de
-**32 modules** adapté à votre connexion.
+```
+• Latence          → prévisibilité du délai (pas « ping marketing »)
+• Jitter           → variations internes réduites, échanges plus réguliers
+• Spikes           → pics courts qui impactent la hitreg et les actions
+• Variance réseau  → stabilité, moins de micro-freezes
+• Cohérence hitreg → chemin UDP : réception → traitement → application
+• Fluidité INPUT   → souris et manette, cohérence temporelle
+• Synchronisation  → processeur, réseau et entrées orchestrés ensemble
+• Adaptation       → profil selon Ethernet / Wi-Fi, matériel et charge
+• Compatibilité    → fixe, portable, multi-adaptateurs, cloud gaming
+• Hold             → maintien des gains pendant toute la partie
+• Boucle fermée    → correction automatique en temps réel
+```
 
-- **Tout activer / tout désactiver** en un clic, ou piloter chaque module séparément.
-- Chaque module indique **l'effet qu'il vise** et son **gain attendu** (élevé, moyen, faible).
-- Une **console en direct** retrace chaque action appliquée ou annulée.
-- Les droits administrateur sont vérifiés avant toute activation.
+## Les sept piliers
 
-| Effet visé | Ce que cela signifie en jeu |
-|---|---|
-| **Gigue** | Une latence qui varie moins d'un paquet à l'autre. |
-| **Pics** | Moins de pointes de latence brèves et imprévisibles. |
-| **Congestion** | Un trafic réseau mieux réparti quand la connexion est chargée. |
-| **Périphériques** | Clavier, souris et manette traités de façon plus constante. |
-| **Système** | Un processeur et une gestion d'énergie plus stables pendant la partie. |
+### 1. Stabilité
+
+**En bref :** la régularité temporelle des événements système (réseau, entrées, interruptions).
+
+**Techniquement :** des variations naissent des changements d'état de la carte réseau et du GPU,
+des transitions d'énergie, de l'ordonnanceur de Windows et d'interruptions irrégulières.
+LuujnArts limite le superflu et stabilise le comportement UDP côté pile réseau.
+
+**En jeu :** une réactivité plus prévisible, moins de freezes aléatoires.
+
+### 2. Latence
+
+**En bref :** la prévisibilité du délai.
+
+**Techniquement :** le ping affiché ne reflète qu'une partie du chemin. Entre la réception, le
+traitement système et la livraison à l'application, un jitter interne crée des délais invisibles.
+LuujnArts agit sur des points précis de ce chemin.
+
+**En jeu :** une latence constante et prévisible.
+
+### 3. Spikes
+
+**En bref :** la réduction des pics trop courts pour être mesurés proprement.
+
+**Techniquement :** ces pics viennent des changements d'état, de l'arbitrage des ressources et des
+priorités. Les modules ciblent leur source.
+
+**En jeu :** moins d'annulations de tir et de retards d'action imprévisibles.
+
+### 4. Input (HID)
+
+**En bref :** la cohérence du clavier, de la souris et de la manette.
+
+**Techniquement :** le chemin HID va du périphérique au noyau puis à l'application. LuujnArts
+n'installe aucun pilote tiers et agit sur l'énergie et la cohérence entre entrées et réseau.
+
+**En jeu :** chaque entrée répond de façon prévisible, même sous charge.
+
+### 5. Synchronisation
+
+**En bref :** la coordination du processeur, de la pile réseau et des événements d'entrée.
+
+**En jeu :** une fluidité globale améliorée.
+
+### 6. Adaptation
+
+**En bref :** un profil sélectionné automatiquement selon la machine.
+
+**Techniquement :** à chaque activation, LuujnArts tient compte notamment du type de liaison, du
+fabricant de la carte réseau, du débit, de la batterie, du signal et de la bande Wi-Fi, de
+l'ancienneté du pilote, des erreurs de paquets et de la charge du processeur. Seuls les modules
+supportés et éligibles s'appliquent.
+
+**En jeu :** chaque machine reçoit le meilleur profil possible pour elle.
+
+### 7. Hold et boucle fermée
+
+**En bref :** les gains ne s'évaporent pas après le clic sur **LANCER**.
+
+**Techniquement :** un hold live maintient les réglages critiques, et une boucle mesure → action
+corrige les dérives avec des délais de récupération et des garde-fous. Voir
+[Moteur live](moteur-live.md).
+
+**En jeu :** la session reste propre sur la durée, pas seulement les 30 premières secondes.
 
 ## Profils Ethernet et Wi-Fi
 
 LuujnArts détecte automatiquement votre type de connexion et charge le profil correspondant :
-
-- **Profil Ethernet** : réglages de la carte réseau filaire orientés régularité (économies
-  d'énergie de la carte, modération des interruptions, répartition de la charge réseau).
-- **Profil Wi-Fi** : réglages adaptés aux contraintes du sans-fil (économies d'énergie de la
-  carte, itinérance, protection des entrées pendant les pics réseau).
-- **Modules communs** : précision de la souris, mise en veille USB, résolution du minuteur,
-  plan d'alimentation, états du processeur, priorité du jeu, qualité de service réseau, et d'autres.
+**32 modules Ethernet** ou **32 modules Wi-Fi**, soit **64 modules** au total. Le profil peut aussi
+être choisi manuellement dans BUFFER.
 
 Le détail exact des réglages relève du savoir-faire propriétaire de LuujnArts et n'est pas publié.
 
 ## Compatibilité jeux
 
-LuujnArts reconnaît les grands jeux compétitifs, parmi lesquels :
+LuujnArts est pensé pour les FPS et les jeux en ligne compétitifs, parmi lesquels :
 
-> Valorant · Counter-Strike 2 · Fortnite · Apex Legends · Call of Duty · Rainbow Six Siege ·
-> League of Legends · Overwatch 2 · PUBG · Battlefield 6 · Rust · Escape from Tarkov ·
-> Rocket League · Destiny 2 · Minecraft
+> Counter-Strike 2 · Valorant · Call of Duty: Warzone · Black Ops · Apex Legends · Fortnite ·
+> Battlefield · Rainbow Six Siege · Overwatch 2 · PUBG · League of Legends · Rocket League
 
-Quand un jeu reconnu est lancé, les modules qui ne lui conviennent pas sont **désactivés
-automatiquement**. LuujnArts ne touche jamais aux fichiers des jeux.
+Quand un jeu reconnu est lancé, les modules qui ne lui conviennent pas sont désactivés
+automatiquement. LuujnArts ne touche jamais aux fichiers des jeux. Voir [Compatibilité](compatibilite.md).
 
-## Diagnostic
+## Les espaces du panel
 
-L'espace **Diagnostic** dresse un bilan complet de la machine :
-
-- **Installation** : intégrité de LuujnArts et de ses composants.
-- **Matériel** : processeur, carte réseau, périphériques.
-- **Réseau** : connexion active et son état.
-- **Sécurité** et **session** : droits, licence, connexion au serveur.
-
-Les points à surveiller sont signalés en alerte ou en échec. Le rapport s'**exporte en texte**,
-prêt à être partagé avec le support. Le diagnostic peut s'exécuter automatiquement au démarrage.
-
-## Licence et session
-
-- Connexion par **clé de licence**, avec option de mémorisation chiffrée par Windows et de connexion automatique.
-- **Fiche licence** toujours visible : formule, temps restant, état de la synchronisation avec le serveur.
-- Bouton **Renouveler** qui mène au Discord officiel.
-
-Voir [Licence](licence.md).
-
-## Paramètres
-
-| Réglage | Effet |
+| Espace | Détail |
 |---|---|
-| Démarrage avec Windows | Avec un délai optionnel, pour laisser Windows finir de démarrer |
-| Zone de notification | LuujnArts reste disponible en arrière-plan |
-| Toujours au premier plan | La fenêtre reste visible au-dessus des autres |
-| Démarrage réduit | LuujnArts s'ouvre directement dans la zone de notification |
-| Animations réduites | Interface plus sobre, pour les machines modestes |
-| Confirmations | Demander une confirmation avant les actions importantes |
-| Oublier mes identifiants | Supprime la clé mémorisée sur ce PC |
+| Connexion | [Le panel](panel.md#connexion) |
+| BUFFER | [BUFFER](buffer.md) |
+| Diagnostic | [Diagnostic](diagnostic.md) |
+| Paramètres | [Le panel](panel.md#paramètres) |
+| Licence | [Licence](licence.md) |

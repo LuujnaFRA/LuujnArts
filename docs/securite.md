@@ -1,24 +1,28 @@
-# Sécurité et réversibilité
+# Sécurité, réversibilité et vie privée
 
 [← Documentation](README.md)
 
 Un optimiseur agit au cœur de Windows : il doit inspirer confiance. Voici ce que LuujnArts fait,
-ce qu'il ne fait pas, et comment il protège votre système.
+ce qu'il ne fait pas, et comment il protège votre système et vos données.
 
 ## Réversibilité
 
-Toutes les actions du moteur BUFFER sont **temporaires**. L'état d'origine est mémorisé avant
-toute modification, puis rétabli :
+Toutes les actions du moteur sont **limitées à la session**. L'état d'origine est capturé avant
+toute modification (snapshot), puis rétabli :
 
+- à la désactivation ;
 - à la fermeture normale de LuujnArts ;
 - à la déconnexion ;
-- automatiquement après un plantage ou un incident.
+- automatiquement après un plantage.
+
+Aucune pollution du registre, aucune trace durable après la fermeture.
 
 ## Ce que LuujnArts ne fait pas
 
-- ❌ Il ne modifie pas les pilotes et ne force pas le matériel.
+- ❌ Il n'installe aucun pilote tiers.
+- ❌ Il ne force jamais un réglage que votre pilote ne supporte pas.
 - ❌ Il ne touche pas aux fichiers des jeux.
-- ❌ Il ne laisse pas de réglage permanent après sa fermeture.
+- ❌ Il ne casse ni Steam, ni les launchers, ni la pile réseau.
 - ❌ Il ne promet pas de chiffres artificiels.
 
 ## Pourquoi des droits administrateur
@@ -26,17 +30,45 @@ toute modification, puis rétabli :
 Les réglages de la carte réseau, de l'énergie et de la planification de Windows ne sont
 accessibles qu'avec ces droits. Sans eux, les modules refusent de s'activer.
 
-## Vos données
+## Protection et intégrité du logiciel
 
-- La vérification de licence transmet la clé et un identifiant de la machine, nécessaires pour
-  lier la licence à votre PC. Les échanges avec le serveur sont chiffrés.
-- La clé mémorisée sur votre PC est chiffrée par Windows et peut être effacée depuis les
-  Paramètres (**Oublier mes identifiants**).
+LuujnArts a été conçu avec une **exigence de sécurité élevée** : contrôle d'intégrité,
+authentification de la licence, contrôles côté serveur et version officielle vérifiée à la
+fabrication. Une version modifiée est détectée et refusée. Le détail de ces mécanismes n'est pas
+publié.
 
-## Intégrité
+## Données techniques traitées
 
-LuujnArts vérifie son intégrité. Une version modifiée est détectée et refusée. Ne téléchargez LuujnArts que via le lien officiel communiqué sur le
-[Discord](https://discord.com/invite/irys-tech).
+Pour fonctionner et se protéger, LuujnArts traite uniquement des **données techniques
+strictement nécessaires** :
+
+| Catégorie | Donnée |
+|---|---|
+| `LICENCE` | Licence et état d'activation |
+| `DEVICE` | Identifiant technique de l'appareil |
+| `SECURITY` | Événements et alertes de sécurité |
+| `INTEGRITY` | Résultats des contrôles d'intégrité |
+| `TIME` | Horodatages techniques |
+
+Ces données servent uniquement à l'activation, à la sécurisation et à la protection du logiciel,
+conformément à la réglementation applicable. Les échanges avec le serveur sont chiffrés.
+
+## Respect de la vie privée
+
+LuujnArts n'a pas vocation à accéder ou à collecter :
+
+- ❌ vos fichiers et documents personnels ;
+- ❌ vos mots de passe ;
+- ❌ vos conversations ou contenus privés ;
+- ❌ des données sans rapport avec le service.
+
+La clé mémorisée sur votre PC est chiffrée par Windows et peut être effacée depuis les
+**Paramètres**.
+
+## Bonnes pratiques
+
+- Téléchargez LuujnArts uniquement via le lien officiel du [Discord](https://discord.com/invite/irys-tech).
+- Ne partagez jamais votre clé de licence.
 
 ## Signaler une vulnérabilité
 
